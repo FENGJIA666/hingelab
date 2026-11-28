@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="A hands-on geometry puzzle. Fold six paper squares into a cube and repair a net with one move.">
+  <title>HingeLab — Cube net studio</title>
+  <link rel="icon" href="assets/hinge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="wordmark" href="./" aria-label="HingeLab home"><img src="assets/hinge.svg" alt="" width="35" height="35">HingeLab</a>
+      <span class="mast-separator" aria-hidden="true"></span><span class="studio-label">Cube net studio</span>
+      <a class="atlas-link" href="atlas.html">Shape atlas <span aria-hidden="true">↗</span></a>
+      <button class="guide-btn" id="guide-open" type="button"><span class="help-dot" aria-hidden="true">?</span> How to play</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="main-title">
+      <div><h1 id="main-title">Can you <em>close the cube?</em></h1>
+        <p>Follow six squares from paper to cube. Predict the fold, then try one move.</p>
+      </div>
+      <div class="case-select"><label for="case">Choose a challenge</label>
+        <select id="case"><option value="0">01 · Double flap</option><option value="1">02 · The long arm</option><option value="2">03 · Around the bend</option></select>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <section class="panel paper-panel" aria-labelledby="paper-title">
+        <header class="panel-heading"><div><span class="panel-index" aria-hidden="true">01</span><h2 id="paper-title">Paper net</h2></div>
+          <button class="quiet-btn" id="reset" type="button"><span aria-hidden="true">↺</span> Reset</button>
+        </header>
+        <div class="paper-stage"><div class="net-grid" id="net" role="group" aria-label="Editable paper net"></div></div>
+        <div class="paper-controls">
+          <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l12 11-6 1-3 6z"/></svg></span>
+          <div><strong id="edit-title">Choose a square</strong><span id="edit-help">Then pick a marked spot to move it.</span></div>
+          <button id="undo" class="quiet-btn undo" type="button" hidden>Undo move</button>
+        </div>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <header class="panel-heading"><div><span class="panel-index" aria-hidden="true">02</span><h2 id="preview-title">Fold preview</h2></div>
+          <span class="live"><i></i> Live</span>
+        </header>
+        <div class="fold-stage" id="stage">
+          <svg id="fold" viewBox="0 0 520 300" tabindex="0" role="img" aria-label="Fold preview. Drag to rotate or use arrow keys." aria-describedby="view-help"></svg>
+          <span class="stage-frame frame-tl" aria-hidden="true"></span><span class="stage-frame frame-br" aria-hidden="true"></span>
+          <span id="view-help" class="orbit-tip"><span aria-hidden="true">⤾</span> Drag to rotate</span>
+          <button id="view-reset" class="view-reset" type="button" aria-label="Reset preview camera" title="Reset preview camera">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 8A6 6 0 1 0 18 15M18 4v5h-5"/></svg>
+          </button>
+        </div>
+        <div class="fold-controls">
+          <button class="play-btn" id="play" type="button" aria-label="Play fold"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-glyph" d="M8 4l12 8-12 8z"/></svg></button>
+          <div class="slider-wrap"><div><label for="angle">Fold angle</label><output id="angle-value" for="angle">58°</output></div>
+            <input id="angle" type="range" min="0" max="90" step="1" value="58" aria-valuetext="58 degrees">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="report" id="report" aria-labelledby="report-title">
+      <span class="report-symbol" id="report-symbol" aria-hidden="true">◎</span>
+      <div class="report-copy"><p class="report-label">Fold report</p><h2 id="report-title">Checking the fold…</h2><p id="report-text"></p></div>
+      <div class="prediction-actions" id="prediction-actions"><button id="predict-close" class="outline-btn" type="button">Closes</button><button id="predict-overlap" class="outline-btn" type="button">Overlaps</button></div>
+      <button class="outline-btn" id="hint" type="button">Show a hint <span aria-hidden="true">↗</span></button>
+    </section>
+    <div class="sr-only" role="status" id="announcement"></div>
+  </main>
+  <dialog id="guide"><form method="dialog"><button class="dialog-close" aria-label="Close guide">×</button></form>
+    <span class="report-label">HingeLab field guide</span><h2>How to play</h2>
+    <ol><li><strong>Predict the fold.</strong> Choose whether the paper closes into a cube or some squares overlap. Play the fold or scrub its angle. Drag the model to inspect another side. On a keyboard, focus the model and use the arrow keys.</li>
+      <li><strong>Move a square.</strong> Choose a numbered square, then a marked spot. Each move keeps the paper connected along its edges.</li>
+      <li><strong>Close the cube.</strong> Give all six squares different sides with one move. Use the fold report for a hint, or undo a move to try another placement.</li></ol>
+    <form method="dialog"><button class="primary-btn">Start folding <span aria-hidden="true">→</span></button></form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

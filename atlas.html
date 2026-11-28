@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <meta name="description" content="Explore every way to join six squares along their edges and open each shape in HingeLab’s folding studio.">
+  <title>Shape atlas · HingeLab</title>
+  <link rel="icon" href="assets/hinge.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body class="atlas">
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="wordmark" href="./" aria-label="HingeLab home"><img src="assets/hinge.svg" alt="" width="35" height="35">HingeLab</a>
+      <span class="mast-separator" aria-hidden="true"></span><span class="studio-label">Cube net studio</span>
+      <a class="return-link" href="./"><span aria-hidden="true">←</span> Workbench</a>
+    </div>
+  </header>
+  <main>
+    <section class="atlas-intro" aria-labelledby="atlas-title">
+      <h1 id="atlas-title">Shape <em>atlas</em></h1>
+      <div>
+        <p>Six edge-joined squares make 35 distinct shapes. Eleven fold into a cube.</p>
+        <p>Rotations and mirror images count as the same shape. Open one to try its fold.</p>
+      </div>
+    </section>
+    <nav class="atlas-filters" aria-label="Filter shapes">
+      <button type="button" data-filter="all" aria-pressed="true">All shapes <span data-count></span></button>
+      <button type="button" data-filter="nets" aria-pressed="false">Cube nets <span data-count></span></button>
+      <button type="button" data-filter="other" aria-pressed="false">Other shapes <span data-count></span></button>
+    </nav>
+    <p class="sr-only" role="status" id="atlas-status"></p>
+    <ul class="shape-list" id="shape-list" aria-label="Shape diagrams"></ul>
+    <noscript>Enable JavaScript to explore the 35 shapes and open their fold previews.</noscript>
+  </main>
+  <script type="module" src="atlas.js"></script>
+</body>
+</html>
