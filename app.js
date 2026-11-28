@@ -191,8 +191,12 @@ function reportAction(event) {
   state.selected=state.hint.id;update();announce($("report-title").textContent+" "+$("report-text").textContent);
   if (event.detail===0) $("net").querySelector(".target.hinted")?.focus();
 }
-$("predict-close").addEventListener("click",()=>reveal("closes"));
-$("predict-overlap").addEventListener("click",()=>reveal("overlap"));
+function predict(choice,event) {
+  reveal(choice);
+  if (event.detail===0) $("report-title").focus();
+}
+$("predict-close").addEventListener("click",event=>predict("closes",event));
+$("predict-overlap").addEventListener("click",event=>predict("overlap",event));
 $("angle").addEventListener("input",event=>{stopAnimation();setAngle(Number(event.target.value));if(state.angle===90)reveal();});
 $("play").addEventListener("click",()=>state.animation?stopAnimation():animateFold());
 $("view-reset").addEventListener("click",()=>{preview.reset();announce("Preview camera reset.");});
